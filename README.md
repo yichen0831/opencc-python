@@ -74,9 +74,17 @@ See https://docs.python.org/3/library/codecs.html#standard-encodings for list of
 
 ### Conversions 轉換
 
-* `hk2s`: Traditional Chinese (Hong Kong standard) to Simplified Chinese
+* `hk2s`: Traditional Chinese (Hong Kong variant) to Simplified Chinese
 
-* `s2hk`: Simplified Chinese to Traditional Chinese (Hong Kong standard)
+* `hk2sp`: Traditional Chinese (Hong Kong variant) to Simplified Chinese (with phrases)
+
+* `hk2t`: Traditional Chinese (Hong Kong variant) to Traditional Chinese
+
+* `jp2t`: New Japanese Kanji (Shinjitai) to Traditional Chinese Characters (Kyūjitai)
+
+* `s2hk`: Simplified Chinese to Traditional Chinese (Hong Kong variant)
+
+* `s2hkp`: Simplified Chinese to Traditional Chinese (Hong Kong variant, with phrases)
 
 * `s2t`: Simplified Chinese to Traditional Chinese
 
@@ -84,7 +92,9 @@ See https://docs.python.org/3/library/codecs.html#standard-encodings for list of
 
 * `s2twp`: Simplified Chinese to Traditional Chinese (Taiwan standard, with phrases)
 
-* `t2hk`: Traditional Chinese to Traditional Chinese (Hong Kong standard)
+* `t2hk`: Traditional Chinese to Traditional Chinese (Hong Kong variant)
+
+* `t2jp`: Traditional Chinese Characters (Kyūjitai) to New Japanese Kanji (Shinjitai)
 
 * `t2s`: Traditional Chinese to Simplified Chinese
 
@@ -93,6 +103,8 @@ See https://docs.python.org/3/library/codecs.html#standard-encodings for list of
 * `tw2s`: Traditional Chinese (Taiwan standard) to Simplified Chinese
 
 * `tw2sp`: Traditional Chinese (Taiwan standard) to Simplified Chinese (with phrases)
+
+* `tw2t`: Traditional Chinese (Taiwan standard) to Traditional Chinese
 
 ## Issues 問題
 

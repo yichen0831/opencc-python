@@ -1,3 +1,3 @@
 include LICENSE.txt
 include README.md
-recursive-include opencc *.txt *.py
+recursive-include opencc *.txt *.py *.json
