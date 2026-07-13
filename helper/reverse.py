@@ -15,7 +15,8 @@ DICT_DIRECTORY = '../opencc/dictionary'
 REV_INPUTS = [
     'TWVariants',
     'TWPhrases',
-    'HKVariants'
+    'HKVariants',
+    'JPShinjitaiCharacters'
 ]
 
 
@@ -36,6 +37,9 @@ def reverse(rev_inputs=REV_INPUTS):
         with open(input_file, 'r', encoding='utf-8') as f:
             for line in f:
                 line = line.strip()
+                # Skip blank lines and upstream comment/header lines
+                if not line or line.startswith('#'):
+                    continue
                 split = line.split('\t')
                 if len(split) < 2:
                     continue
@@ -43,6 +47,8 @@ def reverse(rev_inputs=REV_INPUTS):
                 term2 = split[1]
 
                 for char in term2.split(' '):
+                    if not char:
+                        continue
                     if char in reversed_dict:
                         reversed_dict[char].append(term1)
                     else:

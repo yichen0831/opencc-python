@@ -4,13 +4,13 @@
     "type": "mmseg",
     "dict": {
       "type": "txt",
-      "file": "JPVariants.txt"
+      "file": "JPShinjitaiCharactersRev.txt"
     }
   },
   "conversion_chain": [{
     "dict": {
       "type": "txt",
-      "file": "JPVariants.txt"
+      "file": "JPShinjitaiCharactersRev.txt"
     }
   }]
 }

@@ -10,7 +10,7 @@ def readme():
 
 setup(
         name='opencc-python-reimplemented',
-        version='0.1.7',
+        version='0.1.8',
         description='OpenCC made with Python',
         long_description=readme(),
         long_description_content_type='text/markdown',
@@ -38,26 +38,11 @@ setup(
         package_data={
             'opencc': [
                 'README.md',
-                'LICENSE.txt',
+                'LICENSE',
                 'NOTICE.txt',
-                'config/hk2s.json', 'config/s2hk.json', 'config/s2t.json',
-                'config/s2tw.json', 'config/s2twp.json', 'config/t2hk.json',
-                'config/t2s.json', 'config/t2tw.json', 'config/tw2s.json',
-                'config/tw2sp.json',
-                'dictionary/HKVariants.txt',
-                'dictionary/HKVariantsPhrases.txt',
-                'dictionary/HKVariantsRev.txt',
-                'dictionary/HKVariantsRevPhrases.txt',
-                'dictionary/JPVariants.txt',
-                'dictionary/STCharacters.txt',
-                'dictionary/STPhrases.txt',
-                'dictionary/TSCharacters.txt',
-                'dictionary/TSPhrases.txt',
-                'dictionary/TWPhrases.txt',
-                'dictionary/TWPhrasesRev.txt',
-                'dictionary/TWVariants.txt',
-                'dictionary/TWVariantsRev.txt',
-                'dictionary/TWVariantsRevPhrases.txt',
+                'config/*.json',
+                'dictionary/*.txt',
+                'testcases/*.json',
             ]
         },
 )
