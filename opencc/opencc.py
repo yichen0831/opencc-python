@@ -101,7 +101,9 @@ class OpenCC:
             raise ValueError('conversion is not set')
 
         self._dict_chain = []
-        config = self.conversion + '.json'
+        config = self.conversion
+        if not config.endswith('.json'):
+            config += '.json'
         config_file = os.path.join(os.path.dirname(__file__), CONFIG_DIR, config)
         with open(config_file) as f:
             setting_json = json.load(f)

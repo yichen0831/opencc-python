@@ -69,6 +69,16 @@ class OpenCCTest(unittest.TestCase):
 
     # Code coverage and edge condition tests
 
+    def test_config_filename(self):
+        converter = OpenCC('t2s.json')
+        self.assertEqual(converter.convert('轉換'), '转换')
+
+    def test_absolute_config_path(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        config = os.path.join(root, 'opencc', 'config', 's2t.json')
+        self.openCC.set_conversion(config)
+        self.assertEqual(self.openCC.convert('转换'), '轉換')
+
     def test_unset(self):
         try:
             words = '香菸（英語：Cigarette），為菸草製品的一種。記憶體是一種很常見及常用的電腦輸入裝置。'
