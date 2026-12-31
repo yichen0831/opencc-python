@@ -1,9 +1,37 @@
 from __future__ import print_function
 
 import argparse
+import codecs
+from contextlib import contextmanager
 import sys
 import io
 from opencc import OpenCC
+
+
+@contextmanager
+def _open_stream(path, mode, encoding, stream):
+    if path:
+        with io.open(path, mode, encoding=encoding) as f:
+            yield f
+    elif hasattr(stream, 'buffer'):
+        # Keep any decoded input and pending output on the original wrapper.
+        if codecs.lookup(stream.encoding).name == codecs.lookup(encoding).name:
+            yield stream
+            return
+        if mode == 'w':
+            stream.flush()
+        # Apply the requested encoding without taking ownership of stdio.
+        wrapper = io.TextIOWrapper(stream.buffer, encoding=encoding)
+        try:
+            yield wrapper
+        finally:
+            wrapper.detach()
+    elif sys.version_info[0] == 2 and not isinstance(stream, io.TextIOBase):
+        codec = codecs.getreader if mode == 'r' else codecs.getwriter
+        yield codec(encoding)(stream)
+    else:
+        # Redirected text streams such as StringIO already handle Unicode.
+        yield stream
 
 
 def main():
@@ -27,11 +55,10 @@ def main():
 
     cc = OpenCC(args.config)
 
-    with io.open(args.input if args.input else 0, encoding=args.in_enc) as f:
+    with _open_stream(args.input, 'r', args.in_enc, sys.stdin) as f:
         input_str = f.read()
     output_str = cc.convert(input_str)
-    with io.open(args.output if args.output else 1, 'w',
-              encoding=args.out_enc) as f:
+    with _open_stream(args.output, 'w', args.out_enc, sys.stdout) as f:
         f.write(output_str)
 
     return 0
