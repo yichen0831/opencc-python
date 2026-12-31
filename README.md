@@ -74,6 +74,10 @@ See https://docs.python.org/3/library/codecs.html#standard-encodings for list of
 
 ### Conversions 轉換
 
+轉換名稱可加上或省略 `.json` 副檔名，例如 `t2s` 和 `t2s.json` 使用相同的設定檔。
+
+The `.json` extension is optional. For example, `t2s` and `t2s.json` load the same configuration.
+
 * `hk2s`: Traditional Chinese (Hong Kong standard) to Simplified Chinese
 
 * `s2hk`: Simplified Chinese to Traditional Chinese (Hong Kong standard)
